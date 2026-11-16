@@ -1448,6 +1448,11 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 .polo-hud { position: absolute; top: 6px; left: calc(50% - 120px); transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 3px 14px; border-radius: 999px; background: rgba(20,36,70,0.84); color: #fff; font-family: var(--game); z-index: 2; white-space: nowrap; }
 .po-t { font-size: 0.82rem; font-weight: 400; } .po-t i { font-style: normal; font-size: 1.3rem; margin: 0 4px; vertical-align: -2px; } .po-t.them { color: #a9c8ff; }
 .po-clock { min-width: 3.1em; text-align: center; font-size: 1rem; color: #ffe27a; } .po-clock.late { color: #ff8a7a; }
+/* 🧠 작전 단추(누를 때마다 균형 → 압박 → 역습) */
+.polo-tac { position: absolute; top: 6px; right: 54px; height: 34px; padding: 0 12px; border-radius: 999px; border: 0; background: rgba(255,255,255,0.92); color: var(--navy); z-index: 3; display: flex; align-items: center; gap: 6px; font-family: inherit; }
+.polo-tac small { font-size: 0.62rem; opacity: 0.65; } .polo-tac b { font-size: 0.92rem; }
+.polo-tac[data-tac="press"] { background: #ffd9d2; color: #8a1f10; } .polo-tac[data-tac="counter"] { background: #d7f0ff; color: #0b4a78; }
+.po-btn.shoot.off { opacity: 0.45; }
 .polo-x { position: absolute; top: 6px; right: 10px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.92); color: var(--navy); font-size: 1rem; z-index: 3; }
 .polo-msg { position: absolute; left: calc(50% - 120px); top: 30%; transform: translate(-50%, -50%) scale(0.8); opacity: 0; padding: 8px 18px; border-radius: 16px; background: rgba(20,36,70,0.86); color: #fff; font-family: var(--game); font-size: 1.1rem; transition: opacity 0.15s, transform 0.15s; pointer-events: none; z-index: 2; white-space: nowrap; }
 .polo-msg.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
