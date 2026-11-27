@@ -1,5 +1,5 @@
 // 오프라인 실행용 서비스 워커: 게임 파일은 캐시 우선, 글꼴은 받아 두었다가 오프라인에서 재사용
-const CACHE = 'swim-master-d5a0d50f45';
+const CACHE = 'swim-master-c791aa8935';
 const ASSETS = ['./', './index.html', './app.js', './styles.css', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 // 🖼 그림은 따로 오래 보관한다(버전이 바뀌어도 지우지 않음 → 업데이트 때 그림을 다시 받지 않는다). 주소에 ?v=해시가 있어 바뀐 그림만 새로 받는다
 const ART_CACHE = 'swim-art-v1';
@@ -60,6 +60,11 @@ self.addEventListener('fetch', (e) => {
   );
 });
 
+// 🔔 진짜 푸시(앱을 닫아도 온다): 서버(Edge Function push-daily)가 보낸 { title, body, tag, url }를 폰 알림으로
+self.addEventListener('push', (e) => {
+  let d = {}; try { d = e.data ? e.data.json() : {}; } catch (err) { d = { title: 'SWIM MASTER', body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'SWIM MASTER', { body: d.body || '', tag: d.tag || 'swim', icon: './icons/icon-192.png', badge: './icons/icon-192.png', data: { url: d.url || './' }, renotify: false }));
+});
 // 🔔 알림을 누르면 열려 있는 게임 창으로(없으면 새로 연다)
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
