@@ -824,6 +824,30 @@ h1, h2, h3, .tile b, .act, .btn, .pill-btn, .strokes button, .big-ctl, .coin, .r
 .out-dots { display: inline-flex; gap: 4px; } .out-dots i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #e9edf3; font-size: 0.85rem; opacity: 0.75; } .out-dots i.on { background: #fff3c4; opacity: 1; box-shadow: 0 0 0 2px #ffcf4a; }
 .out-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; align-items: center; }
 .out-pads { display: flex; gap: 14px; justify-content: center; width: 100%; }
+/* 🧹 단순한 화면: 데크 줄은 큰 단추 4칸 · 오른쪽 도구는 자주 쓰는 것만(⋯ 더를 누르면 나머지) */
+.deck-bar.slim { grid-template-columns: repeat(4, 1fr); } .deck-bar.slim:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, 1fr); }
+.deck-bar.slim button { font-size: 0.8rem; padding: 7px 0 6px; } .deck-bar.slim button i { font-size: 1.55rem; }
+.tool-more { display: none; } .pool-screen.slim .tool-more { display: flex; }
+.pool-screen.slim .tools:not(.open) #pSay, .pool-screen.slim .tools:not(.open) #pParty, .pool-screen.slim .tools:not(.open) #pCfg, .pool-screen.slim .tools:not(.open) #pView { display: none; }
+/* 🎓 영어 공부: 뜻 카드 · 현황 · 목록 · 퀴즈 보기 */
+.en-card { display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center; padding: 14px 12px; border-radius: 16px; background: linear-gradient(160deg, #eef7ff, #e2f0ff); color: var(--navy); margin: 6px 0; }
+.en-card .en-k { font-size: 1.35rem; line-height: 1.3; word-break: keep-all; } .en-card .en-ko { margin: 2px 0; font-size: 1.05rem; } .en-card .en-ex { font-style: italic; color: #35618f; } .en-card.q .en-k { font-size: 1.2rem; }
+.en-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0; } .en-stats span { padding: 6px 10px; border-radius: 10px; background: #f3f6fa; font-size: 0.86rem; }
+.en-h { display: block; margin: 10px 0 4px; } .en-h small { font-weight: 400; color: #6b7a90; }
+.en-list { display: flex; flex-direction: column; gap: 5px; max-height: calc(30 * var(--vh, 1vh)); overflow-y: auto; }
+.en-row2 { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 0; border-radius: 12px; background: #f6f9fc; text-align: left; font-family: inherit; color: var(--navy); }
+.en-row2 span { display: flex; flex-direction: column; } .en-row2 small { color: #6b7a90; } .en-row2 em { font-style: normal; color: #2f86e0; letter-spacing: 1px; font-size: 0.7rem; }
+.en-opts { display: grid; gap: 7px; margin: 8px 0; }
+.en-opt { padding: 12px; border-radius: 14px; border: 2px solid #d5e2f0; background: #fff; font-family: inherit; font-size: 1rem; color: var(--navy); text-align: left; word-break: keep-all; }
+.en-opt.ok { border-color: #1f9f55; background: #e3f8eb; } .en-opt.no { border-color: #d9574a; background: #fde9e6; }
+.en-fb { min-height: 1.2em; padding: 2px 4px; font-size: 0.92rem; color: var(--navy); } .en-fb em { color: #35618f; }
+/* 🧭 자유 탐험: 박자 버튼(조금 낮게) · 아래 줄 단추는 작게 한 줄로 · 의뢰 진행 줄 */
+.roam-pads .out-pad { min-height: 74px; font-size: 1.2rem; }
+.roam-row { gap: 6px; flex-wrap: wrap; justify-content: center; } .roam-row .btn { padding: 8px 12px; font-size: 0.9rem; min-height: 0; margin: 0; }
+.gig-line { align-self: center; padding: 5px 12px; border-radius: 999px; background: rgba(255, 214, 80, 0.95); color: #4a3200; font-weight: 700; font-size: 0.86rem; box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
+.gig-list { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
+.gig-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 0; border-radius: 14px; background: #fff7df; text-align: left; font-family: inherit; color: var(--navy); }
+.gig-row i { font-style: normal; font-size: 1.7rem; } .gig-row span { flex: 1; display: flex; flex-direction: column; } .gig-row small { color: #6b7a90; } .gig-row em { font-style: normal; font-weight: 700; color: #c26a00; }
 .out-pad { flex: 1; max-width: 190px; min-height: 92px; border-radius: 26px; border: 4px solid #fff; background: linear-gradient(#ffb347, #ff7a1a); color: #fff; font-family: var(--game); font-size: 1.35rem; box-shadow: 0 6px 0 #c9560e, 0 8px 16px rgba(0,0,0,0.2); touch-action: none; user-select: none; -webkit-user-select: none; }
 .out-pad.r { background: linear-gradient(#5ec3f2, #2f86e0); box-shadow: 0 6px 0 #1d5fae, 0 8px 16px rgba(0,0,0,0.2); }
 .out-pad small { display: block; font-size: 0.7rem; opacity: 0.8; } .out-pad:active { transform: translateY(4px); box-shadow: 0 2px 0 #c9560e; } .out-pad.r:active { box-shadow: 0 2px 0 #1d5fae; }
