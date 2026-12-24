@@ -1936,4 +1936,41 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; justif
 @supports (container-type: size) { @container app (max-height: 700px) { .lap-stamp, .lap-stamp.g-C { left: calc(50% - 88px); top: calc(var(--pop-y, 40%) - 4px); width: 84px; height: 84px; } } }
 @supports not (container-type: size) { @media (max-height: 700px) { .lap-stamp, .lap-stamp.g-C { left: calc(50% - 88px); top: calc(var(--pop-y, 40%) - 4px); width: 84px; height: 84px; } } }
 
+/* 🏁 추격전 */
+.chase { position: fixed; inset: 0; overflow: hidden; background: #35bfe0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.ch-cv { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.ch-top { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 10px; padding: calc(8px + var(--safe-t)) 12px 8px; background: rgba(255, 253, 248, 0.94); font-variant-numeric: tabular-nums; }
+.ch-top b { font-size: 1.35rem; min-width: 46px; color: var(--navy); }
+.ch-top .gap { min-width: 74px; text-align: right; font-size: 1.05rem; color: #1f7a46; } .ch-top .gap.back { color: #c0392b; }
+.ch-x { width: 44px; height: 44px; margin: -4px 0 -4px -8px; border: 0; background: none; color: var(--navy); font-size: 1.1rem; }
+.ch-bar { position: relative; flex: 1; height: 8px; margin: 0 8px; border-radius: 4px; background: linear-gradient(90deg, #bfe3f2 49.4%, var(--navy) 49.4% 50.6%, #bfe3f2 50.6%); }
+.ch-bar i { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; border: 2px solid #fff; } .ch-bar .me { background: var(--navy); } .ch-bar .rv { background: var(--red); }
+.ch-msg { position: absolute; left: 50%; bottom: calc(196px + var(--safe-b)); transform: translateX(-50%); padding: 7px 18px; border-radius: 999px; background: rgba(44, 62, 102, 0.9); color: #fff; font-weight: 700; font-size: 1.1rem; white-space: nowrap; opacity: 0; pointer-events: none; }
+.ch-msg.show { opacity: 1; } .ch-msg.good { background: #ffd21f; color: #4a3200; } .ch-msg.bad { background: #c0392b; } .ch-msg.teach { font-size: 1.25rem; background: #fff; color: var(--navy); }
+.ch-big { position: absolute; left: 0; right: 0; top: 24%; text-align: center; font-family: var(--title); font-weight: 700; font-size: clamp(2.6rem, calc(13 * var(--vw, 1vw)), 4.6rem); line-height: 1.1; color: #fff; -webkit-text-stroke: 8px var(--navy); paint-order: stroke fill; opacity: 0; pointer-events: none; }
+.ch-big.show { opacity: 1; animation: chPop 0.26s cubic-bezier(0.2, 1.6, 0.4, 1); } .ch-big.gold { color: #ffe23c; } .ch-big.hot { color: #fff; -webkit-text-stroke-color: #c0392b; } .ch-big.num { font-size: 7rem; }
+@keyframes chPop { from { transform: scale(1.5); } }
+.ch-ctl { position: absolute; left: 0; right: 0; bottom: 0; max-width: 620px; margin: 0 auto; padding: 0 14px calc(16px + var(--safe-b)); }
+.ch-o2 { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 6px 12px; border-radius: 14px; background: rgba(255, 253, 248, 0.94); font-weight: 700; color: var(--navy); }
+.ch-o2 div { flex: 1; height: 14px; border-radius: 7px; background: #d5e6ee; overflow: hidden; } .ch-o2 i { display: block; height: 100%; background: #2a9bd0; transform-origin: 0 50%; } .ch-o2.low { background: #ffe1dc; } .ch-o2.low i { background: #d8412f; }
+.ch-btns { display: flex; gap: 12px; }
+.ch-btns button { height: 112px; border: 0; border-radius: 26px; font-family: inherit; touch-action: none; user-select: none; -webkit-user-select: none; }
+.ch-breath { width: 32%; background: #fff; color: #1f6f9f; box-shadow: 0 6px 0 #a9cddd; } .ch-breath b { display: block; font-size: 1.15rem; } .ch-breath small { color: #5d7a8a; } .ch-breath.need { background: #2a9bd0; color: #fff; box-shadow: 0 6px 0 #146a96; } .ch-breath.need small { color: #fff; }
+.ch-pull { flex: 1; background: #ff9a34; color: #3d1c00; box-shadow: 0 6px 0 #c9660f; font-size: 1.4rem; } .ch-pull.wall { background: #e2efff; color: var(--navy); box-shadow: 0 6px 0 #8fb2d8; } .ch-pull.now { background: #ffe23c; color: #3d2c00; box-shadow: 0 6px 0 #c9a400; }
+.ch-btns button:active { transform: translateY(4px); box-shadow: none; }
+.chase.done .ch-ctl, .chase.done .ch-msg { display: none; }
+.ch-end { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 14px calc(16px + var(--safe-b)); animation: chUp 0.3s ease-out; } @keyframes chUp { from { transform: translateY(60%); } }
+.ch-card { max-width: 460px; margin: 0 auto; padding: 18px 20px 10px; border-radius: 26px; background: #fffdf8; text-align: center; box-shadow: 0 10px 30px rgba(20, 50, 90, 0.3); }
+.ch-card h2 { margin: 0; font-family: var(--title); font-size: 2.3rem; line-height: 1.15; color: var(--navy); } .ch-card.win h2 { color: #d9760a; }
+.ch-res { margin: 2px 0 6px; font-size: 1.1rem; } .ch-res b { font-size: 1.9rem; color: var(--navy); font-variant-numeric: tabular-nums; } .ch-res em { font-style: normal; font-weight: 700; color: #c0392b; }
+.ch-tip { margin: 0 0 4px; font-size: 1.05rem; color: var(--ink); word-break: keep-all; } .ch-sub { margin: 0 0 12px; font-size: 0.9rem; color: #6f6558; }
+.ch-card .btn { width: 100%; min-height: 60px; font-size: 1.3rem; } .ch-link { min-height: 44px; margin-top: 6px; border: 0; background: none; color: #2f6f9c; font: inherit; font-weight: 700; }
+.title-card .btn { width: 100%; } .title-card .btn + .btn { margin-top: 12px; }
+@supports (container-type: size) { @container app (max-height: 560px) { .ch-btns button { height: 74px; } .ch-msg { bottom: 146px; } .ch-big { top: 16%; font-size: 2.6rem; } } }
+@supports not (container-type: size) { @media (max-height: 560px) { .ch-btns button { height: 74px; } .ch-msg { bottom: 146px; } .ch-big { top: 16%; font-size: 2.6rem; } } }
+@media (prefers-reduced-motion: reduce) { .ch-big.show, .ch-end { animation: none; } }
+.act.go.chase-go { background: #e8792b; box-shadow: 0 3px 0 #a94c0c; }
+@supports (container-type: size) { @container app (orientation: portrait) { .home-actions .act.go { grid-column: span 3; flex: 1 1 40%; min-width: 0; flex-wrap: wrap; gap: 0 6px; padding: 4px; align-content: center; } .home-actions .act.go b { font-size: 1.15rem; white-space: nowrap; } .home-actions .act.go span { font-size: 1.4rem; } .home-actions .act.go small { font-size: 0.68rem; padding: 0 6px; } } }
+@supports not (container-type: size) { @media (orientation: portrait) { .home-actions .act.go { grid-column: span 3; flex: 1 1 40%; min-width: 0; flex-wrap: wrap; gap: 0 6px; padding: 4px; align-content: center; } .home-actions .act.go b { font-size: 1.15rem; white-space: nowrap; } .home-actions .act.go span { font-size: 1.4rem; } .home-actions .act.go small { font-size: 0.68rem; padding: 0 6px; } } }
+
 @supports (container-type: size) { body { container: app / size; } }
